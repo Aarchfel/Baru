@@ -1,0 +1,9 @@
+[package]
+name = "baru-application"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+baru-domain = { path = "../baru-domain" }
+thiserror.workspace = true
