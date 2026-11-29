@@ -1,17 +1,34 @@
 { pkgs ? import <nixpkgs> {} }:
 
+let
+  runtimeLibs = with pkgs; [
+    wayland
+    libxkbcommon
+    libGL
+    fontconfig
+  ];
+in
 pkgs.mkShell {
-  buildInputs = with pkgs; [
+  name = "baru-dev";
+
+  packages = with pkgs; [
     rustc
     cargo
     rust-analyzer
     rustfmt
     clippy
     pkg-config
-
-    libxkbcommon
-    libGL
-    vulkan-loader
     fontconfig
+
+    slint-lsp
   ];
+
+  LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath runtimeLibs;
+
+  PKG_CONFIG_PATH = "${pkgs.fontconfig.dev}/lib/pkgconfig";
+
+  shellHook = ''
+    echo "Baru development environment.."
+    rustc --version
+  '';
 }

@@ -1,0 +1,9 @@
+[package]
+name = "baru-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+slint.workspace = true
+baru-ui = { path = "../../crates/baru-ui" }

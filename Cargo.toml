@@ -17,11 +17,11 @@ license = "Apache-2.0"
 
 [workspace.dependencies]
 # --- UI ---
-slint = "1"
+slint = { version = "1" }
 slint-build = "1"
 
 # --- Serialization ---
-serde = { version = "1", feaures = ["derive"] }
+serde = { version = "1", features = ["derive"] }
 
 # --- Err Handling ---
 thiserror = "2"
