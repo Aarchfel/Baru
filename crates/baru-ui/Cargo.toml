@@ -9,6 +9,7 @@ build = "build.rs"
 slint.workspace = true
 baru-domain = { path = "../baru-domain" }
 baru-application = { path = "../baru-application" }
+chrono.workspace = true
 
 [build-dependencies]
 slint-build.workspace = true

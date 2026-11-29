@@ -1,0 +1,46 @@
+import { Theme } from "../../themes/theme.slint";
+import { CaptionButtons, WindowActions } from "window-controls.slint";
+
+export component TitleBar inherits Rectangle {
+    height: 48px;
+    background: Theme.titlebar;
+
+    WindowMoveArea {
+        TouchArea {
+            double-clicked => { WindowActions.toggle-maximize(); }
+        }
+    }
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 1px;
+
+        Text {
+            text: "Baru";
+            color: Theme.foreground;
+            font-size: 13px;
+            font-weight: 700;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: "Do it, Learn It, Try it.";
+            color: Theme.subtle;
+            font-size: 10px;
+            horizontal-alignment: center;
+        }
+    }
+
+    CaptionButtons {
+        x: parent.width - self.width - 10px;
+        y: (parent.height - self.height) / 2;
+        width: self.preferred-width;
+        height: 28px;
+    }
+
+    Rectangle {
+        y: parent.height - 1px;
+        height: 1px;
+        background: Theme.border;
+    }
+}

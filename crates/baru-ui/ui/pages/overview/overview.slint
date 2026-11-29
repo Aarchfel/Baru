@@ -1,23 +1,201 @@
 import { Theme } from "../../themes/theme.slint";
 
+export struct TaskItem {
+    id: int,
+    title: string,
+}
+
+component TaskRow inherits TouchArea {
+    in property <string> title;
+    callback complete();
+
+    height: 40px;
+
+    Rectangle {
+        border-radius: 8px;
+        background: root.has-hover ? Theme.surface : transparent;
+    }
+
+    check := TouchArea {
+        x: 0;
+        width: 32px;
+        mouse-cursor: pointer;
+        accessible-role: button;
+        accessible-label: "Complete " + root.title;
+        accessible-action-default => { root.complete(); }
+        clicked => { root.complete(); }
+
+        Rectangle {
+            width: 12px;
+            height: 12px;
+            border-radius: 6px;
+            background: check.has-hover ? Theme.accent : Theme.muted;
+        }
+    }
+
+    Text {
+        x: 32px;
+        width: parent.width - 64px;
+        text: root.title;
+        color: Theme.foreground;
+        font-size: 14px;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+
+    Image {
+        x: parent.width - 24px;
+        width: 16px;
+        height: 16px;
+        source: @image-url("../../../../../assets/icons/ui/chevron-right.svg");
+        colorize: Theme.muted;
+    }
+}
+
 export component OverviewPage inherits Rectangle {
+    in property <string> greeting;
+    in property <string> date-label;
+    in property <string> remaining-label;
+    in property <int> completed-count;
+    in property <float> progress;
+    in property <[TaskItem]> tasks;
+
+    callback complete-task(int);
+    callback see-all();
 
     VerticalLayout {
         padding: 24px;
-        spacing: 12px;
+        spacing: 16px;
+        alignment: start;
 
-        Text {
-            text: "Good {placeholder}.";
-            color: Theme.foreground;
-            font-size: 34px;
-            font-weight: 700;
+        VerticalLayout {
+            spacing: 4px;
+
+            Text {
+                text: root.greeting;
+                color: Theme.foreground;
+                font-size: 30px;
+                font-weight: 700;
+            }
+
+            Text {
+                text: root.date-label;
+                color: Theme.muted;
+                font-size: 11px;
+                font-weight: 500;
+            }
         }
 
-        Text {
-            text: "{day, month, year}";
-            color: Theme.muted;
-            font-size: 11px;
-            font-weight: 500;
+        Rectangle {
+            background: Theme.surface;
+            border-radius: 12px;
+
+            VerticalLayout {
+                padding: 16px;
+                spacing: 10px;
+
+                Text {
+                    text: "Your Progress";
+                    color: Theme.muted;
+                    font-size: 11px;
+                }
+
+                HorizontalLayout {
+                    spacing: 8px;
+
+                    Text {
+                        text: root.remaining-label;
+                        color: Theme.foreground;
+                        font-size: 28px;
+                        font-weight: 700;
+                        vertical-alignment: bottom;
+                    }
+
+                    Text {
+                        text: "tasks remaining today";
+                        color: Theme.muted;
+                        font-size: 12px;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+
+                    VerticalLayout {
+                        alignment: end;
+
+                        Rectangle {
+                            background: Theme.whitelight-surface;
+                            border-radius: 11px;
+                            height: 22px;
+
+                            HorizontalLayout {
+                                padding-left: 10px;
+                                padding-right: 10px;
+
+                                Text {
+                                    text: root.completed-count + " completed";
+                                    color: Theme.whitelight;
+                                    font-size: 11px;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    height: 4px;
+                    border-radius: 2px;
+                    background: Theme.border.brighter(30%);
+
+                    Rectangle {
+                        x: 0;
+                        width: parent.width * clamp(root.progress, 0.0, 1.0);
+                        border-radius: 2px;
+                        background: Theme.accent;
+                        animate width {
+                            duration: 200ms;
+                            easing: ease-out;
+                        }
+                    }
+                }
+            }
+        }
+
+        HorizontalLayout {
+            Text {
+                text: "Your tasks";
+                color: Theme.foreground;
+                font-size: 15px;
+                font-weight: 700;
+                horizontal-stretch: 1;
+            }
+
+            TouchArea {
+                width: see-all-text.preferred-width;
+                mouse-cursor: pointer;
+                clicked => { root.see-all(); }
+
+                see-all-text := Text {
+                    text: "See all";
+                    color: parent.has-hover ? Theme.foreground : Theme.muted;
+                    font-size: 12px;
+                }
+            }
+        }
+
+        VerticalLayout {
+            spacing: 2px;
+
+            for task in root.tasks: TaskRow {
+                title: task.title;
+                complete => { root.complete-task(task.id); }
+            }
+
+            if root.tasks.length == 0: Text {
+                text: "All done for today.";
+                color: Theme.muted;
+                font-size: 13px;
+            }
         }
     }
 }

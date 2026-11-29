@@ -1,0 +1,41 @@
+import { Theme } from "../../themes/theme.slint";
+
+export component NavItem inherits TouchArea {
+    in property <string> label;
+    in property <image> icon;
+    in property <bool> active;
+
+    height: 38px;
+    mouse-cursor: pointer;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+
+    Rectangle {
+        border-radius: 8px;
+        background: root.active ? Theme.surface-hover
+            : root.has-hover ? Theme.surface : transparent;
+    }
+
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        spacing: 10px;
+
+        Image {
+            width: 16px;
+            height: 16px;
+            y: (parent.height - self.height) / 2;
+            source: root.icon;
+            colorize: root.active ? Theme.foreground : Theme.muted;
+        }
+
+        Text {
+            text: root.label;
+            color: root.active ? Theme.foreground : Theme.muted;
+            font-size: 14px;
+            font-weight: root.active ? 600 : 400;
+            vertical-alignment: center;
+        }
+    }
+}

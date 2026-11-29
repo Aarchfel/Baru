@@ -482,6 +482,7 @@ version = "0.1.0"
 dependencies = [
  "baru-application",
  "baru-domain",
+ "chrono",
  "slint",
  "slint-build",
 ]

@@ -1,0 +1,78 @@
+import { Theme } from "../../themes/theme.slint";
+
+component Choice inherits TouchArea {
+    in property <string> title;
+    in property <string> description;
+    in property <bool> selected;
+
+    height: 64px;
+    mouse-cursor: pointer;
+    accessible-role: button;
+    accessible-label: root.title;
+    accessible-action-default => { root.clicked(); }
+
+    Rectangle {
+        border-radius: 10px;
+        border-width: 1px;
+        border-color: root.selected ? Theme.foreground : Theme.border;
+        background: root.has-hover ? Theme.surface-hover : Theme.surface;
+    }
+
+    VerticalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        alignment: center;
+        spacing: 4px;
+
+        Text {
+            text: root.title;
+            color: root.selected ? Theme.accent : Theme.foreground;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        Text {
+            text: root.description;
+            color: Theme.muted;
+            font-size: 12px;
+            overflow: elide;
+        }
+    }
+}
+
+export component SettingsPage inherits Rectangle {
+    in-out property <bool> framed;
+
+    VerticalLayout {
+        padding: 24px;
+        spacing: 12px;
+        alignment: start;
+
+        Text {
+            text: "Settings";
+            color: Theme.foreground;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        Text {
+            text: "Window Frame Style";
+            color: Theme.muted;
+            font-size: 11px;
+        }
+
+        Choice {
+            title: "Framed";
+            description: "Baru title bar with title, motto, and window buttons.";
+            selected: root.framed;
+            clicked => { root.framed = true; }
+        }
+
+        Choice {
+            title: "Frameless";
+            description: "No title bar. Window buttons move to the sidebar.";
+            selected: !root.framed;
+            clicked => { root.framed = false; }
+        }
+    }
+}

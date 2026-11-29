@@ -1,0 +1,109 @@
+import { Theme } from "../../themes/theme.slint";
+
+export global WindowActions {
+    callback minimize();
+    callback toggle-maximize();
+    callback close();
+}
+
+component Dot inherits TouchArea {
+    in property <color> fill;
+    in property <image> glyph;
+    in property <string> label;
+    in property <bool> show-glyph;
+
+    width: 14px;
+    height: 14px;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+
+    Rectangle {
+        border-radius: self.width / 2;
+        background: root.pressed ? root.fill.darker(25%) : root.fill;
+    }
+
+    if root.show-glyph: Image {
+        width: 10px;
+        height: 10px;
+        source: root.glyph;
+        colorize: #00000099;
+    }
+}
+
+export component WindowDots inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: start;
+    property <bool> hovered: close.has-hover || min.has-hover || max.has-hover;
+
+    close := Dot {
+        label: "Close";
+        fill: Theme.window-close;
+        glyph: @image-url("../../../../../assets/icons/ui/close.svg");
+        show-glyph: root.hovered;
+        clicked => { WindowActions.close(); }
+    }
+
+    min := Dot {
+        label: "Minimize";
+        fill: Theme.window-minimize;
+        glyph: @image-url("../../../../../assets/icons/ui/minimize.svg");
+        show-glyph: root.hovered;
+        clicked => { WindowActions.minimize(); }
+    }
+
+    max := Dot {
+        label: "Maximize";
+        fill: Theme.window-maximize;
+        glyph: @image-url("../../../../../assets/icons/ui/maximize.svg");
+        show-glyph: root.hovered;
+        clicked => { WindowActions.toggle-maximize(); }
+    }
+}
+
+component CaptionButton inherits TouchArea {
+    in property <image> glyph;
+    in property <string> label;
+    in property <color> hover-fill: Theme.surface-hover;
+
+    width: 32px;
+    height: 28px;
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.clicked(); }
+
+    Rectangle {
+        border-radius: 6px;
+        background: root.has-hover ? root.hover-fill : transparent;
+    }
+
+    Image {
+        width: 14px;
+        height: 14px;
+        source: root.glyph;
+        colorize: root.has-hover ? Theme.foreground : Theme.muted;
+    }
+}
+
+export component CaptionButtons inherits HorizontalLayout {
+    spacing: 2px;
+
+    CaptionButton {
+        label: "Minimize";
+        glyph: @image-url("../../../../../assets/icons/ui/minimize.svg");
+        clicked => { WindowActions.minimize(); }
+    }
+
+    CaptionButton {
+        label: "Maximize";
+        glyph: @image-url("../../../../../assets/icons/ui/maximize.svg");
+        clicked => { WindowActions.toggle-maximize(); }
+    }
+
+    CaptionButton {
+        label: "Close";
+        glyph: @image-url("../../../../../assets/icons/ui/close.svg");
+        hover-fill: #c94f55;
+        clicked => { WindowActions.close(); }
+    }
+}
