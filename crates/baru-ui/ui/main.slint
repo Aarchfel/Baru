@@ -2,33 +2,16 @@ export component MainWindow inherits Window {
     title: "Baru";
     preferred-width: 900px;
     preferred-height: 600px;
+    no-frame: true;
     background: #111318;
 
-    VerticalLayout {
-        padding: 32px;
-        spacing: 12px;
+    Rectangle {
+        height: 100%;
+        width: 100%;
+        border-radius: 16px;
 
         Text {
-            text: "Baru";
-            color: #ffffff;
-            font-size: 32px;
-        }
-
-        Text {
-            text: "Do It, Learn It, Try It.";
-            color: #a1a1aa;
-            font-size: 16px;
-        }
-
-        Rectangle {
-            height: 1px;
-            background: #303238;
-        }
-
-        Text {
-            text: "Your workspace starts here.";
-            color: #ffffff;
-            font-size: 18px;
+            text: "Hello Rust!";
         }
     }
 }
