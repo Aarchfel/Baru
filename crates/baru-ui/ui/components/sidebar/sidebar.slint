@@ -1,0 +1,43 @@
+import { Theme } from "../../themes/theme.slint";
+
+export component Sidebar inherits Rectangle {
+    background: Theme.sidebar;
+    width: 220px;
+
+    VerticalLayout {
+        padding: 24px;
+        spacing: 12px;
+
+        Text {
+            text: "Baru";
+            color: Theme.foreground;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        Text {
+            text: "WORKSPACE";
+            color: Theme.muted;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        // Navigation components will go here
+
+        Rectangle {
+            background: transparent;
+            vertical-stretch: 1;
+        }
+
+        Rectangle {
+            height: 1px;
+            background: Theme.border;
+        }
+
+        Text {
+            text: "Settings";
+            color: Theme.muted;
+            font-size: 14px;
+        }
+    }
+}
