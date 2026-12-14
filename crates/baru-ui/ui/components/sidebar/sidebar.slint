@@ -1,18 +1,23 @@
 import { Theme } from "../../themes/theme.slint";
 import { WindowDots, WindowActions } from "../window/window-controls.slint";
 import { NavItem } from "nav-item.slint";
+import { ResizeHandle } from "resize-handler.slint";
 
 export enum Page { overview, tasks, notes, focus, settings }
 
 export component Sidebar inherits Rectangle {
     in property <bool> show-window-controls;
+    in property <bool> collapsed: false;
     in-out property <Page> current-page;
+
+    callback resize-start(length);
+    callback resize-move(length);
 
     background: Theme.sidebar;
 
     VerticalLayout {
-        padding: 16px;
-        spacing: 6px;
+        padding: root.collapsed ? 8px : 16px;
+        spacing: 3px;
 
         if root.show-window-controls: WindowDots {
             height: 24px;
@@ -37,6 +42,11 @@ export component Sidebar inherits Rectangle {
             }
         }
 
+        Rectangle {
+            height: 1px;
+            background: Theme.border;
+        }
+
         Text {
             text: "MENU";
             color: Theme.subtle;
@@ -46,6 +56,7 @@ export component Sidebar inherits Rectangle {
 
         NavItem {
             label: "Overview";
+            collapsed: root.collapsed;
             icon: @image-url("../../../../../assets/icons/ui/overview.svg");
             active: root.current-page == Page.overview;
             clicked => { root.current-page = Page.overview; }
@@ -53,6 +64,7 @@ export component Sidebar inherits Rectangle {
 
         NavItem {
             label: "Tasks";
+            collapsed: root.collapsed;
             icon: @image-url("../../../../../assets/icons/ui/tasks.svg");
             active: root.current-page == Page.tasks;
             clicked => { root.current-page = Page.tasks; }
@@ -60,6 +72,7 @@ export component Sidebar inherits Rectangle {
 
         NavItem {
             label: "Notes";
+            collapsed: root.collapsed;
             icon: @image-url("../../../../../assets/icons/ui/notes.svg");
             active: root.current-page == Page.notes;
             clicked => { root.current-page = Page.notes; }
@@ -67,6 +80,7 @@ export component Sidebar inherits Rectangle {
 
         NavItem {
             label: "Timer";
+            collapsed: root.collapsed;
             icon: @image-url("../../../../../assets/icons/ui/timer.svg");
             active: root.current-page == Page.focus;
             clicked => { root.current-page = Page.focus; }
@@ -83,9 +97,31 @@ export component Sidebar inherits Rectangle {
 
         NavItem {
             label: "Settings";
+            collapsed: root.collapsed;
             icon: @image-url("../../../../../assets/icons/ui/settings-2.svg");
             active: root.current-page == Page.settings;
             clicked => { root.current-page = Page.settings; }
         }
+    }
+
+    ResizeHandle {
+        x: parent.width - self.width;
+        y: 0px;
+        height: parent.height;
+
+        resize-start(x) => {
+            root.resize-start(x);
+        }
+
+        resize-move(x) => {
+            root.resize-move(x);
+        }
+    }
+
+    Rectangle {
+        width: 1px;
+        height: parent.height;
+        background: Theme.border;
+        x: parent.width - self.width;
     }
 }

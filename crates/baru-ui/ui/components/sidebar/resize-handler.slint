@@ -1,0 +1,32 @@
+export component ResizeHandle inherits TouchArea {
+    in property <bool> dragging: self.pressed;
+
+    callback resize-start(length);
+    callback resize-move(length);
+
+    width: 6px;
+    mouse-cursor: col-resize;
+
+    pointer-event(event) => {
+        if (event.button == PointerEventButton.left
+            && event.kind == PointerEventKind.down) {
+            root.resize-start(self.absolute-position.x + root.pressed-x);
+        }
+    }
+
+    moved => {
+        if (root.pressed) {
+            root.resize-move(root.absolute-position.x - root.pressed-x);
+        }
+    }
+
+    Rectangle {
+        width: 1px;
+        height: parent.height;
+        background: root.has-hover || root.dragging
+            ? #A0A3A3
+            : #30313a;
+
+        x: (parent.width - self.width) / 2;
+    }
+}

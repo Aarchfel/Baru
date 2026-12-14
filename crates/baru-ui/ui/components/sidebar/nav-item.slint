@@ -2,6 +2,7 @@ import { Theme } from "../../themes/theme.slint";
 
 export component NavItem inherits TouchArea {
     in property <string> label;
+    in property <bool> collapsed: false;
     in property <image> icon;
     in property <bool> active;
 
@@ -12,15 +13,17 @@ export component NavItem inherits TouchArea {
     accessible-action-default => { root.clicked(); }
 
     Rectangle {
-        border-radius: 8px;
+        border-radius: 4px;
         background: root.active ? Theme.surface-hover
             : root.has-hover ? Theme.surface : transparent;
     }
 
     HorizontalLayout {
-        padding-left: 10px;
-        padding-right: 10px;
-        spacing: 10px;
+        padding-left: root.collapsed ? 0px : 10px;
+        padding-right: root.collapsed ? 0px : 10px;
+        spacing: root.collapsed ? 0px : 10px;
+
+        alignment: root.collapsed ? center : start;
 
         Image {
             width: 16px;
@@ -30,7 +33,7 @@ export component NavItem inherits TouchArea {
             colorize: root.active ? Theme.foreground : Theme.muted;
         }
 
-        Text {
+        if !root.collapsed: Text {
             text: root.label;
             color: root.active ? Theme.foreground : Theme.muted;
             font-size: 14px;

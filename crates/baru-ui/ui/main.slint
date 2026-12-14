@@ -21,6 +21,8 @@ export component MainWindow inherits Window {
 
     in-out property <bool> framed: true;
     in-out property <Page> current-page: Page.overview;
+    in-out property <bool> sidebar-collapsed: false;
+    in-out property <length> sidebar-expanded-width: 220px;
 
     in property <string> greeting;
     in property <string> date-label;
@@ -28,8 +30,17 @@ export component MainWindow inherits Window {
     in property <int> completed-count;
     in property <float> progress;
     in property <[TaskItem]> tasks;
+    in property <float> ui-scale: 1 - 0;
 
     callback complete-task(int);
+
+    property <length> sidebar-width:
+        root.sidebar-collapsed
+        ? 64px
+        : root.sidebar-expanded-width * root.ui-scale;
+    property <length> sidebar-resize-start-pointer-x;
+
+    property <length> sidebar-resize-start-width: 220px;
 
     Rectangle {
         background: Theme.background;
@@ -46,9 +57,24 @@ export component MainWindow inherits Window {
                 vertical-stretch: 1;
 
                 Sidebar {
-                    width: 220px;
+                    width: root.sidebar-expanded-width;
                     show-window-controls: !root.framed;
+
                     current-page <=> root.current-page;
+
+                    resize-start(pointer-x) => {
+                        root.sidebar-resize-start-width = root.sidebar-expanded-width;
+                        root.sidebar-resize-start-pointer-x = pointer-x;
+                    }
+
+                    resize-move(pointer-x) => {
+                        root.sidebar-expanded-width = clamp(
+                            root.sidebar-resize-start-width
+                            + (pointer-x - root.sidebar-resize-start-pointer-x),
+                            180px,
+                            340px,
+                        );
+                    }
                 }
 
                 Rectangle {
